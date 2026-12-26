@@ -1,0 +1,17 @@
+请帮我在自己的 Windows 电脑和云服务器上部署「数茧 Muse 3D AI 办公室」，并陪我完成配对。请直接执行你有权限完成的步骤。
+
+安装指南
+https://github.com/wjc19980523-glitch/Muse-3D-Office/blob/main/AGENT_INSTALL.md
+
+先检查是否已有安装。如果已安装，请检查连接并保留配对和任务。首次安装请下载并核验 v4.3.0-beta.1 安装包，完整解压，运行「01-购买前检查」。预检通过后，再向我确认独立空机的 SSH 登录地址和已解析的子域名，运行「02-安装工作室」。
+
+密码和私钥不发到聊天里。SSH 指纹、部署确认和 8 位配对码由我在本机核对。不要替我购买服务、覆盖已有网站或发送消耗额度的任务。
+
+部署后，请打开生成的「发给Muse.txt」，告诉我怎么发给自己的 Muse。等 Muse 确认「已配对 · 在线」，再告诉我工作室网址、下次怎么启动和还有什么没验证。
+
+如果指南暂时无法打开，请从以下地址下载此版本的 ZIP，校验后阅读包内的「00-先看这里.txt」和 README.md。
+https://github.com/wjc19980523-glitch/Muse-3D-Office/releases/download/v4.3.0-beta.1/muse-office-selfhost-v4.3.0-beta.1.zip
+SHA-256
+829285755b983e05178ea361a4ec8594eea27224def82d3cf941b2fa73bb785d
+
+如果你无法操作我的 Windows 电脑，请直接告诉我如何在电脑上继续。请勿在其他机器上建立配对。

@@ -2,9 +2,30 @@
 
 在自己的域名上运行 3D 办公室，让自己的 Muse 向 Windows 工作台发单、追问和取回原件。基于 v4.3.0，包含实际中转、接单程序和网页。每套部署供一位使用者、一台 Windows 工作台和一个配对浏览器使用。
 
+[复制给电脑 Agent 的安装指令](#让电脑上的-agent-帮你安装) · [下载 Windows 安装包](https://github.com/wjc19980523-glitch/Muse-3D-Office/releases/download/v4.3.0-beta.1/muse-office-selfhost-v4.3.0-beta.1.zip) · [版本与校验文件](https://github.com/wjc19980523-glitch/Muse-3D-Office/releases/tag/v4.3.0-beta.1)
+
 ![3D 工作室全景](relay/public/office.jpg)
 
 **先双击 `01-购买前检查.cmd`。通过后再购买云服务器。** 接单时电脑需要开机联网。云主机负责展示、转发、保存加密任务和通知，推理与项目读写在使用者自己的 Windows 电脑上进行。电脑关机后网站仍可打开，工作台显示离线。
+
+## 让电脑上的 Agent 帮你安装
+
+把[这份安装指令](INSTALL-AGENT.txt)发给能操作你 Windows 电脑的 Agent，也可以直接复制下面这段。Agent 按[安装指南](AGENT_INSTALL.md)执行，你无需提前填写资料。
+
+```text
+请帮我在自己的 Windows 电脑和云服务器上部署「数茧 Muse 3D AI 办公室」，并陪我完成配对。请直接执行你有权限完成的步骤。
+
+安装指南
+https://github.com/wjc19980523-glitch/Muse-3D-Office/blob/main/AGENT_INSTALL.md
+
+先检查是否已有安装。如果已安装，请检查连接并保留配对和任务。首次安装请下载并核验 v4.3.0-beta.1 安装包，完整解压，运行「01-购买前检查」。预检通过后，再向我确认独立空机的 SSH 登录地址和已解析的子域名，运行「02-安装工作室」。
+
+密码和私钥不发到聊天里。SSH 指纹、部署确认和 8 位配对码由我在本机核对。不要替我购买服务、覆盖已有网站或发送消耗额度的任务。
+
+部署后，请打开生成的「发给Muse.txt」，告诉我怎么发给自己的 Muse。等 Muse 确认「已配对 · 在线」，再告诉我工作室网址、下次怎么启动和还有什么没验证。
+```
+
+部署完成后，把记事本里生成的 **发给Muse.txt** 正文发给自己的 Muse。电脑 Agent 负责安装，Muse 在自己的浏览器申请配对。
 
 ## 首次使用
 
