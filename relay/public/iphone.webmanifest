@@ -1,0 +1,15 @@
+{
+  "id": "/resources/",
+  "name": "数茧 · 资源中心",
+  "short_name": "数茧资源",
+  "lang": "zh-CN",
+  "start_url": "/resources/",
+  "scope": "/resources/",
+  "display": "standalone",
+  "background_color": "#f7f6f2",
+  "theme_color": "#f7f6f2",
+  "icons": [
+    {"src": "/resources/iphone.png", "sizes": "180x180", "type": "image/png"},
+    {"src": "/resources/iphone.svg", "sizes": "any", "type": "image/svg+xml"}
+  ]
+}

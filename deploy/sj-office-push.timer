@@ -1,0 +1,11 @@
+[Unit]
+Description=Check the Shujian notification queue every twelve seconds
+
+[Timer]
+OnCalendar=*-*-* *:*:00/12
+AccuracySec=1s
+Persistent=false
+Unit=sj-office-push.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,15 @@
+{
+    admin off
+    persist_config off
+}
+@DOMAIN@ {
+    header Strict-Transport-Security "max-age=86400"
+    request_body {
+        max_size 1MB
+    }
+    reverse_proxy unix//run/sj-office/relay.sock {
+        header_up Host @DOMAIN@
+        header_up X-Forwarded-Proto https
+        header_up X-Real-IP {http.request.remote.host}
+    }
+}

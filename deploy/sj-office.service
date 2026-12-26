@@ -1,0 +1,35 @@
+[Unit]
+Description=Muse Office relay
+After=local-fs.target
+
+[Service]
+User=sj-office
+Group=sj-office
+WorkingDirectory=/opt/sj-office
+RuntimeDirectory=sj-office
+RuntimeDirectoryMode=0750
+ExecStartPre=+/usr/bin/install -d -o sj-office -g sj-edge -m 2750 /run/sj-office
+ExecStart=/opt/sj-office/node --disable-warning=ExperimentalWarning /opt/sj-office/relay/container.mjs
+Restart=on-failure
+RestartSec=4
+UMask=0077
+PrivateNetwork=true
+RestrictAddressFamilies=AF_UNIX
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ReadWritePaths=/var/lib/sj-office /run/sj-office
+CapabilityBoundingSet=
+RestrictSUIDSGID=true
+LockPersonality=true
+LimitCORE=0
+TasksMax=96
+MemoryMax=320M
+
+[Install]
+WantedBy=multi-user.target

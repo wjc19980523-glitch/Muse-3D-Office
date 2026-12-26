@@ -1,0 +1,252 @@
+/* 数茧 · 资源中心 */
+:root {
+  color-scheme: light;
+  --ink: #232f2c;
+  --dim: #606b66;
+  --green: #175d4d;
+  --line: #e3e5df;
+  --card: #fffefa;
+  --rust: #913e22;
+  font: 16px/1.65 "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  background: #f7f6f2;
+  color: var(--ink);
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body, h1, h2, h3, p, dl, dd, ul { margin: 0 }
+h1, h2, h3 { font-weight: 650; line-height: 1.4 }
+h1 { font-size: clamp(26px, 3vw, 32px); letter-spacing: .03em }
+h2 { font-size: 19px; letter-spacing: .01em }
+h3 { font-size: 14px; font-weight: 500 }
+a { color: var(--green); text-decoration: none }
+a:hover { text-decoration: underline }
+input, button { font: inherit }
+button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  color: white; background: var(--green); border: 1px solid transparent;
+  font-size: 15px; font-weight: 600; line-height: 1.3; padding: 10px 18px;
+  min-height: 44px; border-radius: 12px; cursor: pointer; white-space: nowrap;
+}
+button:hover:enabled { background: #0c4739 }
+button.secondary { color: var(--green); background: var(--card); border-color: #cbdcd4 }
+.secondary:hover:enabled { background: #edf6ef }
+button:disabled { cursor: default; opacity: .6 }
+button svg { width: 18px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2 }
+:focus-visible { outline: 3px solid #44816b; outline-offset: 3px }
+#title:focus { outline: none }
+.wrap { margin-inline: auto; width: min(1080px, 92%) }
+header { background: var(--card); border-bottom: 1px solid var(--line) }
+.top, .brand, .row, .heading, .actions { display: flex; align-items: center }
+.top { gap: 20px; min-height: 76px; padding-block: 10px }
+.brand { gap: 8px; color: var(--ink); font-size: 18px; white-space: nowrap }
+.brand:hover { text-decoration: none }
+.brand svg { width: 38px }
+.brand strong { font-size: 21px }
+.back { margin-left: auto; font-size: 14px; white-space: nowrap }
+#logout { min-height: 40px; padding: 8px 14px; font-size: 14px }
+.minor, .bar p, .metric p { color: var(--dim); font-size: 13px }
+.card, dialog {
+  background: var(--card); border: 1px solid var(--line); border-radius: 23px;
+  padding: clamp(19px, 2.7vw, 30px); box-shadow: 0 4px 20px #40331105;
+}
+#gate {
+  min-height: calc(100svh - 77px); display: grid; grid-template-columns: minmax(0,1fr); place-items: center;
+  background: radial-gradient(ellipse closest-side, #d9e8db99, transparent);
+  padding: 24px 0 max(32px, 7svh);
+}
+.login { padding: clamp(24px, 4vw, 40px); min-width: 0; width: min(456px, 100%); box-shadow: 0 14px 48px #25483a09 }
+.login h1, .subtitle, .duration { text-align: center }
+.seal { display: block; width: min(308px, 100%); margin: -3px auto 14px }
+.subtitle { color: var(--green); font-size: 14px; margin-top: 4px }
+form { border-top: 1px solid var(--line); margin-top: 22px; padding-top: 20px; font-size: 15px }
+form label { display: block; margin: 18px 0 7px; font-weight: 600 }
+input {
+  border-radius: 12px; width: 100%; min-width: 0; min-height: 55px; border: 1px solid #b5cabf;
+  font: 600 clamp(18px, 5.4vw, 23px)/1.5 Consolas, monospace; text-align: center;
+  letter-spacing: .17em; padding: 8px; color: var(--green); background: white;
+}
+input::placeholder { color: #86938d; font-weight: 400 }
+input:focus { border-color: var(--green); box-shadow: 0 0 0 4px #dfeee5; outline: none }
+#codeHint, .duration { margin-top: 8px }
+.login button { width: 100%; margin-top: 20px; min-height: 48px; font-size: 16px }
+#loginNote:not(:empty), #cleanupNote:not(:empty) { font-size: 14px; margin-top: 12px; color: var(--green) }
+#loginNote[data-tone=error], #cleanupNote[data-tone=error] { color: var(--rust) }
+#panel { display: grid; grid-template-columns: minmax(0,1fr); gap: 18px; padding: clamp(22px, 4vw, 40px) 0 32px }
+.heading { justify-content: space-between; gap: 14px; margin: 0 2px 6px }
+.heading p { margin-top: 5px }
+.row { justify-content: space-between; flex-wrap: wrap; gap: 6px 14px }
+#health, .notice {
+  border-radius: 16px; border: 1px solid #d8e8dc; background: #edf5ed;
+  color: var(--green); padding: 14px 20px; font-size: 14px;
+}
+#health { display: flex; align-items: flex-start; gap: 11px }
+#health h2 { font-size: 16px }
+.lamp { flex: none; margin-top: 6px; width: 10px; height: 10px; background: #459568; border-radius: 50%; box-shadow: 0 0 0 4px #45956818 }
+#health[data-tone=alert], .notice { background: #fff1e8; color: var(--rust); border-color: #f2c4a8 }
+#health[data-tone=unknown] { background: #fff7e4; color: #805715; border-color: #ecd9b5 }
+#health[data-tone=alert] .lamp, #health[data-tone=unknown] .lamp { background: currentColor; box-shadow: 0 0 0 4px #aa602317 }
+#alerts:not(:empty) { margin-top: 5px; padding-left: 1.2em; overflow-wrap: anywhere }
+#recovered { margin-top: 5px; overflow-wrap: anywhere }
+.hostMetrics, .columns, .files, #lastCleanup { display: grid }
+.hostMetrics, #lastCleanup { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+.hostMetrics { margin: 24px 0 }
+.metric + .metric, .files div + div, #lastCleanup div + div { border-left: 1px solid var(--line); padding-left: 28px }
+.metric:not(:last-child) { padding-right: 28px }
+.metric strong { display: block; color: var(--green); margin: 5px 0 12px; font-size: clamp(26px, 3vw, 34px); line-height: 1.25; font-weight: 620 }
+.metric p, .bar p { margin-top: 8px }
+.threshold { padding-top: 15px; border-top: 1px solid var(--line) }
+.columns { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px }
+.bar { margin-top: 22px }
+.bar strong, dd, .files strong { color: var(--green); font-weight: 620; line-height: 1.4 }
+.bar progress { margin-top: 9px }
+dl { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 12px }
+dl div { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding-top: 9px }
+dt { color: var(--dim); font-size: 14px }
+dl + .minor { margin-top: 16px }
+.files { grid-template-columns: 1fr 1fr; margin: 20px 0 14px }
+.files strong { display: inline-block; margin: 3px 12px 0 0; font-size: 23px }
+.files span { color: var(--dim); font-size: 14px; white-space: nowrap }
+.maintenance .row + p { margin-top: 12px; font-size: 15px }
+#cleanedAt { margin-top: 18px }
+#cleanupBlock { margin-top: 8px; color: var(--rust) }
+#lastCleanup { margin-top: 9px; padding-top: 16px }
+#lastCleanup div { display: grid; align-content: start; justify-content: start; padding-top: 0; gap: 4px }
+#lastCleanup dd { font-size: 19px }
+.foot { text-align: center }
+dialog { width: min(440px, 92%); color: var(--ink); box-shadow: 0 24px 72px #16392e22 }
+dialog::backdrop { background: #1b302b66 }
+dialog p { margin: 15px 0 24px; font-size: 15px }
+.actions { justify-content: flex-end; gap: 12px }
+
+#phoneTitle { display: flex; align-items: center; gap: 9px }
+#phoneTitle svg { width: 30px; height: 30px; padding: 5px; fill: none; stroke: var(--green); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; border-radius: 10px; background: #e3f1e8 }
+#pushState { display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px; background: #f0f1ed; color: #57625d; font-size: 13px; border-radius: 20px }
+#pushState[data-tone=ok] { background: #e3f1e8; color: var(--green) }
+#pushState[data-tone=error] { background: #fff0e6; color: var(--rust) }
+#pushState::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff5, transparent) currentColor; box-shadow: 0 2px 3px -1px #173d3620 }
+#pushHint { margin-top: 13px; font-size: 15px }
+#pushLocal, #pushLast, #pushNote, .privacy { margin-top: 6px; overflow-wrap: anywhere }
+#pushNote { font-size: 14px; color: var(--green) }
+#pushLast[data-tone=error], #pushNote[data-tone=error] { color: var(--rust) }
+.pushActions { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0 }
+#unsubscribe { color: var(--rust); margin-left: auto; border-color: #e7d4cc }
+#unsubscribe:hover:enabled { background: #fff1e8 }
+#confirmUnbind { background: var(--rust) }
+#iphone details { border-top: 1px solid var(--line); padding-top: 9px; font-size: 14px }
+#iphone summary { color: var(--green); font-weight: 600; padding: 7px 0; cursor: pointer }
+#iphone ol { margin: 4px 0 12px; padding-left: 1.5em; line-height: 1.85 }
+#iphone li + li { margin-top: 4px }
+#iphone li::marker { color: var(--green); font-weight: 600 }
+#iphone a { text-decoration: underline; text-underline-offset: 3px }
+@media (max-width:540px) {
+  .pushActions { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px }
+  .pushActions button { padding-inline: 8px; font-size: 14px }
+  #unsubscribe { margin-left: 0; grid-column: 1 / -1 }
+  #phoneTitle { font-size: 17px; gap: 6px }
+  #phoneTitle svg { width: 26px; height: 26px }
+  #pushState { padding: 4px 8px; font-size: 12px }
+}
+@media (forced-colors:active) { #pushState::before { background: CanvasText } }
+
+/* Task notification controls. Native checkbox adapted from Design Hub daisyui.checkbox
+   at the same commit and MIT license as the progress controls below. */
+#taskPush{border-block:1px solid #dfe7e0;margin:16px 0;padding:16px 0}
+#taskPush h3{font-size:16px;margin:0 0 8px}
+#taskPush label{display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:12px;padding:9px 0}
+#taskPush b,#taskPush small{display:block}
+#taskPush b{font-size:15px}
+#taskPush small{font-size:13px;margin-top:3px;color:#526b60}
+#taskPush p{margin-top:9px}
+#taskLast[data-tone=error]{color:var(--rust)}
+#taskPush input{appearance:none;cursor:pointer;flex:none;position:relative;box-sizing:border-box;inline-size:47px;block-size:28px;border:1px solid transparent;background:#71817a;border-radius:999px;min-height:0;padding:0;margin:0}
+#taskPush input:checked{background:var(--green)}
+#taskPush input:before{content:'';display:block;position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:white}
+#taskPush input:checked:before{transform:translateX(19px)}
+#taskPush input:disabled{cursor:default;opacity:.55}
+#taskPush input:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+@media (forced-colors:active){#taskPush input{appearance:auto}#taskPush input:before{display:none}}
+@media (prefers-reduced-motion:no-preference){#taskPush input:before{transition:transform .16s ease-out}}
+/* Native progress and notification status adapted from Design Hub daisyui.progress
+   and daisyui.status, version 43bc54e9ea25.
+   Source: saadeghi/daisyui, packages/daisyui/src/components/progress.css and status.css,
+   commit 43bc54e9ea25a0f26d85392c169dae6b9839d6e5.
+MIT License
+
+Copyright (c) 2020 Pouya Saadeghi
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+progress { display: block; width: 100%; height: 9px; appearance: none; overflow: hidden; border: 0; border-radius: 20px; color: #31836c; background: #e5eee8 }
+progress::-webkit-progress-bar { border-radius: inherit; background: transparent }
+progress::-webkit-progress-value { border-radius: inherit; background-color: currentColor }
+progress::-moz-progress-bar { border-radius: inherit; background-color: currentColor }
+progress[data-warn=true] { color: #be582d; background: #f7e4d9 }
+@media (prefers-reduced-motion:no-preference) {
+  progress::-webkit-progress-value { transition: inline-size .3s ease }
+  progress::-moz-progress-bar { transition: inline-size .3s ease }
+}
+@media (forced-colors:active) {
+  progress { border: 1px solid }
+  progress::-webkit-progress-value { background-color: CanvasText }
+  progress::-moz-progress-bar { background-color: CanvasText }
+}
+@media (max-width:760px) {
+  .top { min-height: 64px; gap: 12px }
+  .brand { gap: 5px; font-size: 15px }
+  .brand svg { width: 32px }
+  .brand strong { font-size: 17px }
+  .back, #logout { font-size: 13px }
+  #logout { padding: 7px 11px }
+  #gate { min-height: calc(100svh - 65px) }
+  #panel, .columns { gap: 12px }
+  .card { border-radius: 19px }
+  .columns, .hostMetrics { grid-template-columns: minmax(0,1fr) }
+  .hostMetrics { gap: 16px; margin: 16px 0 }
+  .metric { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 7px }
+  .metric + .metric, .metric:not(:last-child) { border: 0; padding: 0 }
+  .metric strong { margin: 0; font-size: 20px }
+  .metric progress, .metric p { grid-column: 1 / -1; margin: 0 }
+  .files div + div, #lastCleanup div + div { padding-left: 14px }
+  .files strong { display: block; font-size: 19px }
+  .bar { margin-top: 16px }
+  .row { gap: 6px 10px }
+  .heading { align-items: flex-start; gap: 8px }
+  .heading p { max-width: 15em }
+  #refresh { padding: 10px 12px; font-size: 14px }
+  #health, .notice { padding: 14px 16px }
+  #lastCleanup dd { font-size: 16px }
+}
+@media (max-width:430px) {
+  .top { gap: 9px }
+  .brand svg { width: 27px }
+  .brand { font-size: 14px }
+  .brand strong { font-size: 16px }
+  #logout { padding: 6px 8px }
+  .card:not(.login) { padding: 17px }
+  .login { padding: 22px }
+  #lastCleanup { grid-template-columns: 1fr; padding-top: 8px }
+  #lastCleanup div, #lastCleanup div + div { display: flex; justify-content: space-between; border: 0; padding: 5px 0 }
+  .heading p { max-width: 13em }
+}
+@media (max-width:360px) {
+  .top { gap: 7px }
+  .top:has(#logout:not([hidden])) .brand svg { display: none }
+  .back, #logout { font-size: 12px }
+}

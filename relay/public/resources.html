@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="same-origin">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="数茧资源">
+  <link rel="manifest" href="/resources/iphone.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="/resources/iphone.png">
+  <link rel="icon" type="image/svg+xml" href="/resources/iphone.svg">
+  <title>资源中心 · 数茧 AI 办公室</title>
+  <link rel="stylesheet" href="/resources.css">
+  <script type="module" src="/resources.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <a class="brand" href="/">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="12" fill="#104f45"/>
+          <g fill="none" stroke="#a5f4cb" stroke-width="1.8">
+            <ellipse cx="20" cy="20" rx="13.5" ry="7" transform="rotate(-48 20 20)"/>
+            <ellipse cx="20" cy="20" rx="13.5" ry="7" transform="rotate(48 20 20)"/>
+          </g>
+          <circle cx="20" cy="20" r="2.4" fill="#fff"/>
+        </svg>
+        <strong>数茧</strong> AI 办公室
+      </a>
+      <a class="back" href="/">返回办公室</a>
+      <button id="logout" type="button" class="secondary" hidden>退出登录</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>请启用 JavaScript 后重新打开资源中心。</noscript>
+    <section id="gate" aria-labelledby="accessTitle">
+      <div class="card login">
+        <svg class="seal" viewBox="0 0 308 108" fill="none" aria-hidden="true">
+          <g stroke="#b8d9ca" stroke-dasharray="3 5">
+            <path d="M8 45C96 45 99 7 154 7s85 48 146 48"/>
+            <path d="M8 74C95 74 100 24 154 24s65 59 146 59"/>
+          </g>
+          <g stroke="#57a489" stroke-width="1.4">
+            <ellipse cx="154" cy="54" rx="106" ry="30" transform="rotate(13 154 54)"/>
+            <ellipse cx="154" cy="54" rx="106" ry="30" transform="rotate(-13 154 54)"/>
+          </g>
+          <circle cx="54" cy="31" r="4" fill="#559c82"/>
+          <circle cx="247" cy="85" r="4" fill="#e5aa4c"/>
+          <circle cx="154" cy="54" r="46" fill="#edf6ee" stroke="#bddfcd"/>
+          <circle cx="154" cy="54" r="35" fill="#13594a"/>
+          <g stroke="#dbffe9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M154 35q7 6 15 7v11q0 12-15 20-15-8-15-20V42q8-1 15-7Z"/>
+            <path d="m147 53 5 5 9-10"/>
+          </g>
+        </svg>
+        <h1 id="accessTitle">资源中心</h1>
+        <p class="subtitle">仅限本人访问</p>
+        <form id="loginForm" method="post" autocomplete="off">
+          <p>在 Windows 电脑上打开 <strong>资源中心.cmd</strong>，输入窗口显示的 12 位一次性验证码。</p>
+          <label for="code">验证码</label>
+          <input id="code" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"
+            placeholder="0000 0000 0000" aria-describedby="codeHint loginNote" required disabled>
+          <p id="codeHint" class="minor">验证码 3 分钟内有效，请勿转发给他人。</p>
+          <p id="loginNote" role="status">正在检查登录状态…</p>
+          <button type="submit" id="login" disabled>验证并进入</button>
+          <p class="minor duration">本次登录有效期为 8 小时</p>
+        </form>
+        <button type="button" id="retryLogout" hidden>重试退出登录</button>
+      </div>
+    </section>
+
+    <section id="panel" aria-labelledby="title" hidden>
+      <div class="heading">
+        <div>
+          <h1 id="title" tabindex="-1">资源中心</h1>
+          <p class="minor"><span id="updated"></span> · 每 30 秒自动刷新</p>
+        </div>
+        <button type="button" class="secondary" id="refresh">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 8a9 9 0 1 0 .2 7M20 3v6h-6"/></svg>
+          <span id="refreshText">立即刷新</span>
+        </button>
+      </div>
+      <p class="notice" id="notice" role="status" hidden></p>
+      <section id="health" role="status" aria-labelledby="healthTitle">
+        <span class="lamp" aria-hidden="true"></span>
+        <div>
+          <h2 id="healthTitle"></h2>
+          <ul id="alerts"></ul>
+          <p id="recovered" class="minor" hidden></p>
+        </div>
+      </section>
+      <section id="iphone" class="card" aria-labelledby="phoneTitle" hidden>
+        <div class="row">
+          <h2 id="phoneTitle">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 10a6 6 0 0 1 12 0c0 4 1 5 2 7H4c1-2 2-3 2-7ZM10 20a2.5 2.5 0 0 0 4 0M12 4V2"/>
+            </svg>
+            iPhone 通知
+          </h2>
+          <span id="pushState" role="status"></span>
+        </div>
+        <p id="pushHint"></p>
+        <p id="pushLocal" class="minor"></p>
+        <p id="pushLast" class="minor" hidden></p>
+        <p id="pushNote" role="status" hidden></p>
+        <div class="pushActions">
+          <button type="button" id="subscribe" disabled>开启通知</button>
+          <button type="button" id="checkPush" class="secondary" disabled>本机再检查</button>
+          <button type="button" id="pushTest" class="secondary" hidden>重新测试</button>
+          <button type="button" id="unsubscribe" class="secondary" hidden>关闭并解绑</button>
+        </div>
+        <div id="taskPush" hidden>
+          <h3>办公室任务提醒</h3>
+          <label><span><b>任务动态</b><small>开始、退回、完成和异常</small></span><input type="checkbox" id="taskEnabled" role="switch" disabled></label>
+          <label><span><b>员工交接</b><small>每次换人时提示接手岗位</small></span><input type="checkbox" id="taskHandoffs" role="switch" disabled></label>
+          <p id="taskLast" class="minor" hidden></p>
+          <p class="minor">设置自动保存，不影响资源预警。点任务通知进入本人工作看板。</p>
+        </div>
+        <details>
+          <summary>如何在 iPhone 上接收通知？</summary>
+          <ol>
+            <li>用 iPhone 的 Safari 打开<a href="/resources/">资源中心</a>，在分享菜单中选择「添加到主屏幕」。如有「作为网页 App 打开」选项，请开启。</li>
+            <li>从主屏幕打开「数茧资源」。如需重新验证，请在 Windows 上获取新的一次性验证码。</li>
+            <li>点「开启通知」并选择「允许」。首次绑定会自动发送一条测试通知。没有收到时，先核对 iPhone 的通知设置和专注模式，再点「本机再检查」。</li>
+          </ol>
+        </details>
+        <p class="minor privacy">仅绑定一台设备。锁屏只显示通知类型、员工名和进度，不显示任务内容、编号、成果或用量。退出资源中心后通知仍会送达，换手机前请先解绑。</p>
+      </section>
+      <section class="card host" aria-labelledby="hostTitle">
+        <div class="row">
+          <h2 id="hostTitle">云服务器</h2>
+          <span class="minor">整机用量</span>
+        </div>
+        <div class="hostMetrics">
+          <div class="metric">
+            <h3 id="cpuLabel">处理器使用率</h3>
+            <strong id="cpuValue"></strong>
+            <progress id="cpu" max="100" value="0" aria-labelledby="cpuLabel" hidden></progress>
+            <p>按整机全部核心计算</p>
+          </div>
+          <div class="metric">
+            <h3 id="memoryLabel">内存使用率</h3>
+            <strong id="memoryValue"></strong>
+            <progress id="memory" max="100" value="0" aria-labelledby="memoryLabel" hidden></progress>
+            <p id="memoryNote"></p>
+          </div>
+          <div class="metric">
+            <h3 id="diskLabel">磁盘使用率</h3>
+            <strong id="diskValue"></strong>
+            <progress id="disk" max="100" value="0" aria-labelledby="diskLabel" hidden></progress>
+            <p id="diskNote"></p>
+          </div>
+        </div>
+        <p class="threshold minor" id="hostLimits"></p>
+      </section>
+      <div class="columns">
+        <section class="card" aria-labelledby="relayTitle">
+          <h2 id="relayTitle">中转服务</h2>
+          <div class="bar">
+            <div class="row"><h3 id="relayCpuLabel">处理器占用 · 按单核计算</h3><strong id="relayCpuValue"></strong></div>
+            <progress id="relayCpu" max="100" value="0" aria-labelledby="relayCpuLabel" hidden></progress>
+            <p id="relayCpuNote"></p>
+          </div>
+          <div class="bar">
+            <div class="row"><h3 id="relayMemLabel">内存占用</h3><strong id="relayMemValue"></strong></div>
+            <progress id="relayMem" max="100" value="0" aria-labelledby="relayMemLabel" hidden></progress>
+            <p id="relayMemNote"></p>
+          </div>
+          <dl>
+            <div><dt>保留中的任务</dt><dd id="tasks"></dd></div>
+            <div><dt>排队或执行中</dt><dd id="active"></dd></div>
+          </dl>
+        </section>
+        <section class="card" aria-labelledby="dataTitle">
+          <h2 id="dataTitle">中转存储</h2>
+          <div class="bar">
+            <div class="row"><h3 id="storageLabel">持久数据总量</h3><strong id="storageValue"></strong></div>
+            <progress id="storage" max="100" value="0" aria-labelledby="storageLabel" hidden></progress>
+            <p id="storageNote"></p>
+          </div>
+          <dl>
+            <div><dt>数据库大小</dt><dd id="db"></dd></div>
+            <div><dt>库内可复用空间</dt><dd id="free"></dd></div>
+            <div><dt>任务密文</dt><dd id="cipher"></dd></div>
+          </dl>
+          <p class="minor">持久数据总量已包含数据库。库内可复用空间可用于后续写入。</p>
+        </section>
+      </div>
+
+      <section class="card computer" aria-labelledby="computerTitle">
+        <div class="row">
+          <h2 id="computerTitle">电脑成果与备份</h2>
+          <span id="reported" class="minor"></span>
+        </div>
+        <div id="fileTotals" class="files">
+          <div><h3>成果文件</h3><strong id="workSize"></strong><span id="workCount"></span></div>
+          <div><h3>备份文件</h3><strong id="backupSize"></strong><span id="backupCount"></span></div>
+        </div>
+        <p class="minor">Windows 在生成验证码时上报文件数量和总大小，不上报文件名。</p>
+      </section>
+      <section class="card maintenance" aria-labelledby="cleanupTitle">
+        <div class="row">
+          <h2 id="cleanupTitle">缓存管理</h2>
+          <button type="button" id="cleanup">安全清理</button>
+        </div>
+        <p>仅清理已过期的中转缓存并释放 SQLite 可回收内存。有效订单、电脑文件和备份都会保留。</p>
+        <p id="cleanupBlock" class="minor" hidden>有任务正在排队或执行，请等中转空闲后再清理。</p>
+        <p class="minor" id="cleanedAt"></p>
+        <dl id="lastCleanup">
+          <div><dt>过期任务</dt><dd id="expiredJobs"></dd></div>
+          <div><dt>过期会话</dt><dd id="expiredSessions"></dd></div>
+          <div><dt>已移除密文</dt><dd id="removed"></dd></div>
+        </dl>
+        <p class="minor">清理后数据库空间可复用，磁盘占用不一定立即减少。</p>
+        <p id="cleanupNote" role="status" hidden></p>
+      </section>
+      <p class="foot minor"><span id="expires"></span> · 所有时间均为北京时间</p>
+    </section>
+  </main>
+  <dialog id="confirmDialog" aria-labelledby="confirmTitle" aria-describedby="confirmText">
+    <h2 id="confirmTitle">确认清理过期缓存？</h2>
+    <p id="confirmText">将清理中转中已经过期的任务和会话，并释放 SQLite 可回收内存。有效订单、电脑文件和备份不会被删除。</p>
+    <div class="actions">
+      <button type="button" id="cancel" class="secondary" autofocus>取消</button>
+      <button type="button" id="confirm">确认清理</button>
+    </div>
+  </dialog>
+  <dialog id="unbindDialog" aria-labelledby="unbindTitle" aria-describedby="unbindText">
+    <h2 id="unbindTitle">关闭并解绑 iPhone？</h2>
+    <p id="unbindText">这会停止向当前绑定的 iPhone 发送通知，即使你正在其他设备上操作。重新开启需要在 iPhone 主屏幕应用内再次绑定。</p>
+    <div class="actions">
+      <button type="button" id="cancelUnbind" class="secondary" autofocus>取消</button>
+      <button type="button" id="confirmUnbind">确认解绑</button>
+    </div>
+  </dialog>
+</body>
+</html>

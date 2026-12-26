@@ -1,0 +1,32 @@
+[Unit]
+Description=Muse Office HTTPS gateway
+Wants=network-online.target sj-office.service
+After=network-online.target sj-office.service
+
+[Service]
+User=sj-edge
+Group=sj-edge
+Environment=HOME=/var/lib/sj-edge
+Environment=XDG_DATA_HOME=/var/lib/sj-edge/data
+Environment=XDG_CONFIG_HOME=/var/lib/sj-edge/config
+StateDirectory=sj-edge
+StateDirectoryMode=0700
+ExecStart=/opt/sj-office/caddy run --config /opt/sj-office/Caddyfile --adapter caddyfile
+Restart=on-failure
+RestartSec=5
+UMask=0077
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateDevices=true
+PrivateTmp=true
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+LimitCORE=0
+TasksMax=128
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,44 @@
+[Unit]
+Description=Deliver one encrypted Shujian notification
+ConditionPathExists=/var/lib/sj-office/iphone/outbox.json
+
+[Service]
+Type=oneshot
+User=sj-office
+Group=sj-office
+WorkingDirectory=/var/lib/sj-office/iphone
+ExecStart=/usr/bin/python3 -I -B /opt/sj-office/iphone-sender.py
+TimeoutStartSec=20s
+UMask=0077
+StandardInput=null
+StandardOutput=null
+StandardError=null
+LimitCORE=0
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+LockPersonality=yes
+RestrictNamespaces=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+UnsetEnvironment=SSL_CERT_FILE SSL_CERT_DIR SSLKEYLOGFILE OPENSSL_CONF OPENSSL_MODULES HTTP_PROXY HTTPS_PROXY ALL_PROXY http_proxy https_proxy all_proxy
+# Hide the dispatch database, relay code, service configuration and IPC sockets.
+# Bind back only the queue, this program and system resolver/TLS dependencies.
+TemporaryFileSystem=/var:ro /opt:ro /run:ro /tmp:ro /etc:ro /srv:ro /mnt:ro /media:ro
+BindPaths=/var/lib/sj-office/iphone
+ReadWritePaths=/var/lib/sj-office/iphone
+BindReadOnlyPaths=/opt/sj-office/iphone-sender.py
+BindReadOnlyPaths=/etc/resolv.conf /etc/hosts -/etc/nsswitch.conf -/etc/host.conf -/etc/gai.conf -/etc/ld.so.cache
+BindReadOnlyPaths=-/etc/ssl/certs -/etc/ssl/openssl.cnf -/etc/pki/ca-trust/extracted -/etc/pki/tls/certs -/etc/pki/tls/openssl.cnf -/etc/crypto-policies/back-ends
+TasksMax=8
+MemoryMax=96M

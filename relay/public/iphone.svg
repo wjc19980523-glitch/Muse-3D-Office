@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180" role="img" aria-label="数茧资源中心">
+  <rect width="180" height="180" fill="#f7f6f2"/>
+  <rect x="14" y="14" width="152" height="152" rx="41" fill="#104f45"/>
+  <g fill="none" stroke="#fffefa" stroke-width="7">
+    <ellipse cx="90" cy="90" rx="55" ry="26" transform="rotate(-48 90 90)"/>
+    <ellipse cx="90" cy="90" rx="55" ry="26" transform="rotate(48 90 90)"/>
+  </g>
+  <circle cx="90" cy="90" r="10" fill="#fffefa"/>
+</svg>
